@@ -6,7 +6,7 @@
 # because the deployments that consume this image are seed-heavy. The 1.2 line
 # still uses boost::asio::io_service, which Boost removed in 1.87, so Boost
 # stays on 1.86 until the libtorrent 2 line is adopted.
-FROM ghcr.io/rake-pro/alpine-base:1.0@sha256:d6d12d09e6ff6e94430ac6c4b200a677182249859d5175ad0741038addb63fb0 AS build
+FROM ghcr.io/rake-pro/alpine-base:1.0@sha256:8e660bf9e35e5c3804ec5bac269a6cb33450d44c7643f531528fa5e2dc8c87db AS build
 ARG VERSION="5.3.1"
 ARG LIBTORRENT_TAG="v1.2.20"
 ARG BOOST_VERSION="1.86.0"
@@ -72,7 +72,7 @@ RUN curl -fsSL -o qbt.tar.gz "https://github.com/qbittorrent/qBittorrent/archive
         "${BOOST_VERSION}" "$(git -C /src/libtorrent rev-parse HEAD)" "${LIBTORRENT_TAG}" "${VERSION}" > /sbom.txt \
     && apk list -I | sort >> /sbom.txt
 
-FROM ghcr.io/rake-pro/alpine-base:1.0@sha256:d6d12d09e6ff6e94430ac6c4b200a677182249859d5175ad0741038addb63fb0
+FROM ghcr.io/rake-pro/alpine-base:1.0@sha256:8e660bf9e35e5c3804ec5bac269a6cb33450d44c7643f531528fa5e2dc8c87db
 ARG VERSION
 LABEL org.opencontainers.image.source="https://github.com/Rake-Pro/qbittorrent-nox" \
       org.opencontainers.image.version="${VERSION}"
